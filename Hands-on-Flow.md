@@ -1,19 +1,20 @@
-## はじめに
-## 初期設定
+## 1. はじめに
 
-#### Azure Databricks ワークスペースの作成
+## 2. 初期設定
+
+#### 2.1 Azure Databricks ワークスペースの作成
 
 
-#### クラスタの作成
+#### 2.2 クラスタの作成
 
-#### Notebook の作成
+#### 2.3 Notebook の作成
 
-#### CSV データ概要 / ダウンロード
+#### 2.4 CSV データ概要 / ダウンロード
 
-## Azure Databricks 基本操作
-#### CSV ファイルのインポート
+## 3. Azure Databricks 基本操作
+#### 3.1 CSV ファイルのインポート
 
-#### ライブラリのインポート
+#### 3.2 ライブラリのインポート
 今回の用途であればこれだけでOKです。
 
 ```python
@@ -21,7 +22,7 @@ from pyspark.sql.functions import col, desc, to_timestamp, month, year, dayofwee
 ```
 
 
-#### データフレームの読み込み
+#### 3.3 データフレームの読み込み
 先ほど作成したデータフレームの名称を変数に格納。
 
 ```python
@@ -47,7 +48,7 @@ t3 = t3.withColumnRenamed('product_category_name', 'product_category_name2')
 ```
 
 
-#### データフレームの結合
+#### 3.4 データフレームの結合
 フレーム結合のために、必要な列名を確認。
 
 ```python
@@ -71,7 +72,7 @@ temp_t = t1\
 temp_t.printSchema()
 ```
 
-#### ビューの作成
+#### 3.5 ビューの作成
 集計用の一時ビューとして、```temp_view``` を作成します。
 
 ```python
@@ -89,7 +90,7 @@ temp_t.select('order_id'\
 ```
 
 
-#### SQL で集計 → 可視化
+#### 3.6 SQL で集計 → 可視化
 以上の操作で、マジックコマンド ```%sql``` を使用してクエリを直接書けるようになりました。
 
 ```python
@@ -135,3 +136,5 @@ FROM agged_view
 WHERE ranking > 0 AND ranking <= 10
 ORDER BY cat_price_ave DESC
 ```
+
+## Power BI ダッシュボードの操作
